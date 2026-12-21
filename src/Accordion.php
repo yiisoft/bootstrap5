@@ -420,7 +420,7 @@ final class Accordion extends Widget
     /**
      * Sets the ID.
      *
-     * @param non-empty-string|false $id The ID of the component. If `true`, an ID will be generated automatically.
+     * @param non-empty-string|bool $id The ID of the component. If `true`, an ID will be generated automatically.
      *
      * @return self A new instance with the specified ID.
      *
