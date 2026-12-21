@@ -5,7 +5,7 @@
   colors="true"
   stopOnFailure="false"
   xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
-  cacheDirectory=".phpunit.cache"
+  cacheDirectory="runtime/.phpunit.cache"
 >
   <testsuites>
     <testsuite name="yiiBootstrap5">

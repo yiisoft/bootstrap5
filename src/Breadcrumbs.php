@@ -406,7 +406,6 @@ final class Breadcrumbs extends Widget
             return '';
         }
 
-
         return (new Nav())
             ->addAttributes($attributes)
             ->addClass(...$this->cssClasses)

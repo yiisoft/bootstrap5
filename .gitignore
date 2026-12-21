@@ -24,7 +24,6 @@ composer.phar
 phpunit.phar
 # local phpunit config
 /phpunit.xml
-.phpunit.cache
 
 /tests/bootstrap.local.php
 /tests/runtime
@@ -38,5 +37,4 @@ phpunit.phar
 .phpunit.result.cache
 
 # PHP CS Fixer
-/.php-cs-fixer.cache
 /.php-cs-fixer.php
