@@ -1,6 +1,6 @@
 # Yii Framework bootstrap5 extension Change Log
 
-## 1.2.1 under development
+## 1.2.1 December 21, 2026
 
 - Chg #322: Replace Psalm with PHPStan (@vjik)
 - Enh #324: Add PHP 8.6 support (@vjik)
