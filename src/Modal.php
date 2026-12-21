@@ -612,7 +612,6 @@ final class Modal extends Widget
             ->id($this->getId())
             ->render();
 
-
         return $this->triggerButton . $modal;
     }
 
