@@ -1,5 +1,9 @@
 # Yii Framework bootstrap5 extension Change Log
 
+## 1.2.2 under development
+
+- no changes in this release.
+
 ## 1.2.1 December 21, 2026
 
 - Chg #322: Replace Psalm with PHPStan (@vjik)
