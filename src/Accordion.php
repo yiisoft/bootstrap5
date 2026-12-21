@@ -49,22 +49,29 @@ final class Accordion extends Widget
 
     private bool $alwaysOpen = false;
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var array<string, mixed> */
     private array $bodyAttributes = [];
 
+    /** @var array<string, mixed> */
     private array $collapseAttributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
 
     private string $headerTag = 'h2';
 
     private bool|string $id = true;
 
+    /** @var AccordionItem[] */
     private array $items = [];
 
+    /** @var array<string, mixed> */
     private array $togglerAttributes = [];
 
     private ?string $togglerTag = null;
@@ -72,7 +79,7 @@ final class Accordion extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -117,7 +124,7 @@ final class Accordion extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -193,7 +200,7 @@ final class Accordion extends Widget
     /**
      * Adds a toggler CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * for example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -241,7 +248,7 @@ final class Accordion extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -285,7 +292,7 @@ final class Accordion extends Widget
     /**
      * Sets the HTML attributes for the body section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the body section.
      *
@@ -330,7 +337,7 @@ final class Accordion extends Widget
     /**
      * Sets the HTML attributes for the collapse section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the collapse section.
      *
@@ -371,7 +378,7 @@ final class Accordion extends Widget
     /**
      * Sets the HTML attributes for the header section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the header section.
      *
@@ -413,13 +420,9 @@ final class Accordion extends Widget
     /**
      * Sets the ID.
      *
-     * @param bool|string $id The ID of the component. If `true`, an ID will be generated automatically.
-     *
-     * @throws InvalidArgumentException If the ID is an empty string or `false`.
+     * @param non-empty-string|bool $id The ID of the component. If `true`, an ID will be generated automatically.
      *
      * @return self A new instance with the specified ID.
-     *
-     * @psalm-param non-empty-string|false $id The ID of the component.
      *
      * Example usage:
      * ```php
@@ -461,7 +464,7 @@ final class Accordion extends Widget
     /**
      * Sets the HTML attributes for the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the toggler.
      *
@@ -484,8 +487,6 @@ final class Accordion extends Widget
      * Sets the HTML tag to be used for the toggler.
      *
      * @param string $tag The HTML tag name for the toggler.
-     *
-     * @throws InvalidArgumentException if the tag is an empty string.
      *
      * @return self A new instance with the specified toggler tag.
      *
@@ -510,6 +511,7 @@ final class Accordion extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class']);
@@ -534,12 +536,11 @@ final class Accordion extends Widget
      *
      * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
-     * @return string The generated ID.
-     *
-     * @psalm-return non-empty-string The generated ID.
+     * @return non-empty-string The generated ID.
      */
     private function getId(): string
     {
+        /** @var non-empty-string */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => throw new InvalidArgumentException('The "id" must be specified.'),
@@ -551,20 +552,19 @@ final class Accordion extends Widget
      * Renders the body.
      *
      * @param AccordionItem $accordionItem The accordion item.
-     * @param string $parentId The ID of the parent element.
-     * @param string $collapseId The ID of the collapse element.
+     * @param non-empty-string $parentId The ID of the parent element.
+     * @param non-empty-string $collapseId The ID of the collapse element.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string $parentId The ID of the parent element.
-     * @psalm-param non-empty-string $collapseId The ID of the collapse element.
      */
     private function renderBody(AccordionItem $accordionItem, string $parentId, string $collapseId): string
     {
         $bodyAttributes = $this->bodyAttributes;
+        /** @var BackedEnum|string|null $classesBodyAttributes */
         $classesBodyAttributes = $bodyAttributes['class'] ?? null;
 
         $collapseAttributes = $this->collapseAttributes;
+        /** @var BackedEnum|string|null $classesCollapseAttributes */
         $classesCollapseAttributes = $collapseAttributes['class'] ?? null;
 
         unset($bodyAttributes['class'], $collapseAttributes['class']);
@@ -592,17 +592,16 @@ final class Accordion extends Widget
      * Renders the header.
      *
      * @param AccordionItem $accordionItem The accordion item.
-     * @param string $collapseId The ID of the collapse element.
+     * @param non-empty-string $collapseId The ID of the collapse element.
      *
      * @throws InvalidArgumentException If the header tag is an empty string.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string $collapseId The ID of the collapse element.
      */
     private function renderHeader(AccordionItem $accordionItem, string $collapseId): string
     {
         $headerAttributes = $this->headerAttributes;
+        /** @var BackedEnum|string|null $classesHeaderAttributes */
         $classesHeaderAttributes = $headerAttributes['class'] ?? null;
 
         unset($headerAttributes['class']);
@@ -626,11 +625,9 @@ final class Accordion extends Widget
     /**
      * Renders the items.
      *
-     * @param string $parentId The ID of the parent element.
+     * @param non-empty-string $parentId The ID of the parent element.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string $parentId The ID of the parent element.
      */
     private function renderItems(string $parentId): string
     {
@@ -647,15 +644,13 @@ final class Accordion extends Widget
      * Renders an accordion item.
      *
      * @param AccordionItem $accordionItem The accordion item.
-     * @param string $parentId The ID of the parent element.
+     * @param non-empty-string $parentId The ID of the parent element.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string $parentId The ID of the parent element.
      */
     private function renderItem(AccordionItem $accordionItem, string $parentId): string
     {
-        /** @psalm-var non-empty-string $collapseId */
+        /** @var non-empty-string $collapseId */
         $collapseId = $accordionItem->getId();
 
         return (new Div())->addClass(self::CLASS_ITEM)
@@ -674,14 +669,12 @@ final class Accordion extends Widget
      * Renders the toggler.
      *
      * @param string $header The header of the item.
-     * @param string $collapseId The ID of the collapse element.
+     * @param non-empty-string $collapseId The ID of the collapse element.
      * @param bool $active Whether the item is active.
      *
      * @throws InvalidArgumentException If the toggler tag is an empty string.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string $collapseId The ID of the collapse element.
      */
     private function renderToggle(string $header, string $collapseId, bool $active): string
     {
@@ -692,6 +685,7 @@ final class Accordion extends Widget
         };
 
         $togglerAttributes = $this->togglerAttributes;
+        /** @var BackedEnum|string|null $togglerClasses */
         $togglerClasses = $togglerAttributes['class'] ?? null;
 
         unset($togglerAttributes['class']);

@@ -49,36 +49,40 @@ final class Toast extends Widget
 
     private const TOAST_TITLE_HEADER = 'me-auto';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private string $body = '';
 
     private string|Stringable $closeButton = '';
 
+    /** @var array<string, mixed> */
     private array $closeButtonAttributes = [];
 
-    private string|Stringable $content = '';
+    private string $content = '';
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private bool $container = false;
 
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
 
     private bool|string $id = true;
 
-    private string|Stringable $image = '';
+    private string $image = '';
 
     private string $time = '';
 
-    private string|Stringable $title = '';
+    private string $title = '';
 
-    private string|Stringable $triggerButton = '';
+    private string $triggerButton = '';
 
     /**
      * Adds a set of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -169,7 +173,7 @@ final class Toast extends Widget
     /**
      * Adds a close button CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -196,7 +200,7 @@ final class Toast extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, the values will be separated by a space.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, the values will be separated by a space.
      * e.g., `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is. For example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -244,7 +248,7 @@ final class Toast extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -267,7 +271,7 @@ final class Toast extends Widget
      * Sets the body content.
      *
      * @param string|Stringable $content The body content. If a string, it will be wrapped in a `<div>` tag.
-     * @param array $attributes Additional HTML attributes for the `<div>` tag. Used only when $content is a string.
+     * @param array<string, mixed> $attributes Additional HTML attributes for the `<div>` tag. Used only when $content is a string.
      * @param BackedEnum|string|null ...$class CSS class names to add to the `<div>` tag. Pass `null` to skip adding a
      * class.
      *
@@ -420,7 +424,7 @@ final class Toast extends Widget
     /**
      * Sets the HTML attributes for the header section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the header section.
      *
@@ -465,7 +469,7 @@ final class Toast extends Widget
      * @param string|Stringable $content The image content. If a string, it will be treated as the URL for the image
      * source. If a Stringable object, it will be treated as the HTML content for the image.
      * @param string $alt The alt attribute for the `<img>` tag. Used only when $content is a string.
-     * @param array $attributes Additional HTML attributes for the `<img>` tag. Used only when $content is a string.
+     * @param array<string, mixed> $attributes Additional HTML attributes for the `<img>` tag. Used only when $content is a string.
      *
      * @return self A new instance with the specified image for the header section.
      *
@@ -492,7 +496,7 @@ final class Toast extends Widget
      * Sets the time display for the header section.
      *
      * @param string|Stringable $content The time content. If a string, it will be wrapped in a `<small>` tag.
-     * @param array $attributes Additional HTML attributes for the `<small>` tag. Used only when $content is a string.
+     * @param array<string, mixed> $attributes Additional HTML attributes for the `<small>` tag. Used only when $content is a string.
      * @param BackedEnum|string|null ...$class CSS class names to add to the `<small>` tag. Pass `null` to skip adding a
      * class.
      *
@@ -527,7 +531,7 @@ final class Toast extends Widget
      * Sets the title for the header section.
      *
      * @param string|Stringable $content The title content. If a string, it will be wrapped in a `<strong>` tag.
-     * @param array $attributes Additional HTML attributes for the `<strong>` tag. Used only when $content is a string.
+     * @param array<string, mixed> $attributes Additional HTML attributes for the `<strong>` tag. Used only when $content is a string.
      * @param BackedEnum|string|null ...$class CSS class names to add to the `<strong>` tag. Pass `null` to skip adding
      * a class.
      *
@@ -569,7 +573,7 @@ final class Toast extends Widget
      * Sets the trigger button for displaying the toast.
      *
      * @param string|Stringable $content The content of the trigger button.
-     * @param array $attributes The HTML attributes for the trigger button.
+     * @param array<string, mixed> $attributes The HTML attributes for the trigger button.
      *
      * @return self A new instance with the specified trigger button for displaying the toast.
      *
@@ -581,6 +585,7 @@ final class Toast extends Widget
     public function triggerButton(string|Stringable $content = 'Show live toast', array $attributes = []): self
     {
         if (is_string($content)) {
+            /** @var BackedEnum|string|null $classes */
             $classes = $attributes['class'] ?? 'btn btn-primary';
 
             unset($attributes['class']);
@@ -622,12 +627,11 @@ final class Toast extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,
@@ -643,6 +647,7 @@ final class Toast extends Widget
     private function renderCloseButton(): string
     {
         $closeButtonAttributes = $this->closeButtonAttributes;
+        /** @var BackedEnum|string|null $closeButtonClasses */
         $closeButtonClasses = $closeButtonAttributes['class'] ?? null;
 
         $closeButtonTag = (new Button())
@@ -671,6 +676,7 @@ final class Toast extends Widget
     {
         $content = [];
         $headerAttributes = $this->headerAttributes;
+        /** @var BackedEnum|string|null $headerClasses */
         $headerClasses = $headerAttributes['class'] ?? null;
 
         unset($headerAttributes['class']);
@@ -718,6 +724,7 @@ final class Toast extends Widget
     private function renderToast(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class']);

@@ -62,28 +62,37 @@ final class Modal extends Widget
 
     private const MODAL_TITLE = 'modal-title';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private string $body = '';
 
+    /** @var array<string, mixed> */
     private array $bodyAttributes = [];
 
+    /** @var array<string, mixed> */
     private array $closeButtonAttributes = [];
 
     private string $closeButtonLabel = '';
 
+    /** @var array<string, mixed> */
     private array $contentAttributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
+    /** @var array<string, mixed> */
     private array $dialogAttributes = [];
 
+    /** @var string[] */
     private array $dialogClasses = [];
 
     private string $footer = '';
 
+    /** @var array<string, mixed> */
     private array $footerAttributes = [];
 
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
 
     private bool|string $id = true;
@@ -97,7 +106,7 @@ final class Modal extends Widget
     /**
      * Adds a set of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -139,7 +148,7 @@ final class Modal extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -187,7 +196,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -229,7 +238,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the body section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the body section.
      *
@@ -271,7 +280,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the close button.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the close button.
      *
@@ -313,7 +322,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the content section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the content section.
      *
@@ -335,7 +344,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the dialog section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the dialog section.
      *
@@ -377,7 +386,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the footer section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the footer section.
      *
@@ -414,7 +423,7 @@ final class Modal extends Widget
     /**
      * Sets the HTML attributes for the header section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the header section.
      *
@@ -486,7 +495,7 @@ final class Modal extends Widget
      *
      * @param string|Stringable $content The title.
      * @param string $tag The tag to use for the title. Default is `H5`.
-     * @param array $attributes The HTML attributes for the title.
+     * @param array<string, mixed> $attributes The HTML attributes for the title.
      *
      * @return self A new instance with the specified title.
      *
@@ -503,6 +512,7 @@ final class Modal extends Widget
 
         if (is_string($content)) {
             $id = $this->getId();
+            /** @var BackedEnum|string|null $classes */
             $classes = $attributes['class'] ?? null;
 
             unset($attributes['class']);
@@ -529,7 +539,7 @@ final class Modal extends Widget
      *
      * @param string|Stringable $content The content of the trigger button.
      * @param bool $staticBackdrop Whether to use a static backdrop or not.
-     * @param array $attributes The HTML attributes for the trigger button.
+     * @param array<string, mixed> $attributes The HTML attributes for the trigger button.
      *
      * @return self A new instance with the specified trigger button.
      *
@@ -546,6 +556,7 @@ final class Modal extends Widget
         $new = $this->id($this->getId() ?? '');
 
         if (is_string($content)) {
+            /** @var BackedEnum|string|null $classes */
             $classes = $attributes['class'] ?? 'btn btn-primary';
 
             unset($attributes['class']);
@@ -587,6 +598,7 @@ final class Modal extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class']);
@@ -618,12 +630,11 @@ final class Modal extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => throw new InvalidArgumentException('The "id" must be specified.'),
@@ -634,6 +645,7 @@ final class Modal extends Widget
     private function renderBody(): string
     {
         $bodyAttributes = $this->bodyAttributes;
+        /** @var BackedEnum|string|null $bodyClasses */
         $bodyClasses = $bodyAttributes['class'] ?? null;
 
         unset($bodyAttributes['class']);
@@ -655,6 +667,7 @@ final class Modal extends Widget
     private function renderContent(): string
     {
         $contentAttributes = $this->contentAttributes;
+        /** @var BackedEnum|string|null $contentClasses */
         $contentClasses = $contentAttributes['class'] ?? null;
 
         unset($contentAttributes['class']);
@@ -683,6 +696,7 @@ final class Modal extends Widget
     private function renderDialog(): string
     {
         $dialogAttributes = $this->dialogAttributes;
+        /** @var BackedEnum|string|null $dialogClasses */
         $dialogClasses = $dialogAttributes['class'] ?? null;
 
         unset($dialogAttributes['class']);
@@ -707,6 +721,7 @@ final class Modal extends Widget
     private function renderHeader(): string
     {
         $headerAttributes = $this->headerAttributes;
+        /** @var BackedEnum|string|null $headerClasses */
         $headerClasses = $headerAttributes['class'] ?? null;
 
         unset($headerAttributes['class']);
@@ -730,6 +745,7 @@ final class Modal extends Widget
     private function renderFooter(): string
     {
         $footerAttributes = $this->footerAttributes;
+        /** @var BackedEnum|string|null $footerClasses */
         $footerClasses = $footerAttributes['class'] ?? null;
 
         unset($footerAttributes['class']);
@@ -760,6 +776,7 @@ final class Modal extends Widget
         $buttonTag = Button::button($this->closeButtonLabel);
 
         $closeButtonAttributes = $this->closeButtonAttributes;
+        /** @var BackedEnum|string|null $classesButton */
         $classesButton = $closeButtonAttributes['class'] ?? null;
 
         unset($closeButtonAttributes['class']);

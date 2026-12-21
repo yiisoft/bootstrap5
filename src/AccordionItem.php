@@ -181,9 +181,9 @@ final class AccordionItem
      *
      * @throws InvalidArgumentException If the "id" property is invalid.
      *
-     * @return bool|string The ID.
+     * @return non-empty-string The ID.
      */
-    public function getId(): bool|string
+    public function getId(): string
     {
         return match ($this->id) {
             true => Html::generateId(self::DEFAULT_ID_PREFIX . '-'),

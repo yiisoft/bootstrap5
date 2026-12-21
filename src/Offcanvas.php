@@ -51,21 +51,25 @@ final class Offcanvas extends Widget
 
     private const TOGGLER_CLASS = 'btn btn-primary';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private bool $backdrop = false;
 
     private bool $backdropStatic = false;
 
+    /** @var array<string, mixed> */
     private array $bodyAttributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
 
     private bool|string $id = true;
 
-    private OffcanvasPlacement|string $placement = OffcanvasPlacement::START;
+    private OffcanvasPlacement $placement = OffcanvasPlacement::START;
 
     private string $responsive = '';
 
@@ -75,10 +79,12 @@ final class Offcanvas extends Widget
 
     private string|Stringable $title = '';
 
+    /** @var array<string, mixed> */
     private array $titleAttributes = [];
 
     private string|Stringable $toggler = '';
 
+    /** @var array<string, mixed> */
     private array $togglerAttributes = [];
 
     private string|Stringable $togglerContent = '';
@@ -86,7 +92,7 @@ final class Offcanvas extends Widget
     /**
      * Adds a set of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-offcanvas']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-offcanvas']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -131,7 +137,7 @@ final class Offcanvas extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -207,7 +213,7 @@ final class Offcanvas extends Widget
     /**
      * Adds a toggler CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * for example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -255,7 +261,7 @@ final class Offcanvas extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -317,7 +323,7 @@ final class Offcanvas extends Widget
     /**
      * Sets the HTML attributes for the body.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified body attributes.
      *
@@ -362,7 +368,7 @@ final class Offcanvas extends Widget
     /**
      * Sets the HTML attributes for the header.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified header attributes.
      *
@@ -385,8 +391,6 @@ final class Offcanvas extends Widget
      * Sets the ID.
      *
      * @param bool|string $id The ID of the component. If `true`, an ID will be generated automatically.
-     *
-     * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
      * @return self A new instance with the specified ID.
      *
@@ -524,7 +528,7 @@ final class Offcanvas extends Widget
     /**
      * Sets the HTML attributes for the title.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified title attributes.
      *
@@ -569,7 +573,7 @@ final class Offcanvas extends Widget
     /**
      * Sets the HTML attributes for the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified toggler attributes.
      *
@@ -657,6 +661,7 @@ final class Offcanvas extends Widget
      */
     private function getId(): string
     {
+        /** @var string */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => throw new InvalidArgumentException('The "id" must be specified.'),
@@ -726,6 +731,7 @@ final class Offcanvas extends Widget
     private function renderOffcanvas(string $id): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class']);
@@ -771,6 +777,7 @@ final class Offcanvas extends Widget
     private function renderToggler(string $id): string
     {
         $togglerAttributes = $this->togglerAttributes;
+        /** @var BackedEnum|string|null $togglerClasses */
         $togglerClasses = $togglerAttributes['class'] ?? null;
 
         unset($togglerAttributes['class']);

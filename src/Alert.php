@@ -33,14 +33,17 @@ final class Alert extends Widget
 
     private const NAME = 'alert';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private AlertVariant $alertType = AlertVariant::SECONDARY;
 
     private string|Stringable $body = '';
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
+    /** @var array<string, mixed> */
     private array $closeButtonAttributes = [];
 
     private ?string $closeButtonTag = null;
@@ -53,6 +56,7 @@ final class Alert extends Widget
 
     private ?string $header = null;
 
+    /** @var array<string, mixed> */
     private array $headerAttributes = [];
 
     private string $headerTag = 'h4';
@@ -64,7 +68,7 @@ final class Alert extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -158,7 +162,7 @@ final class Alert extends Widget
     /**
      * Adds a close button CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -185,7 +189,7 @@ final class Alert extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -233,7 +237,7 @@ final class Alert extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -304,7 +308,7 @@ final class Alert extends Widget
     /**
      * Sets the HTML attributes for the close button.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified HTML attributes for the close button.
      *
@@ -432,7 +436,7 @@ final class Alert extends Widget
     /**
      * Sets the HTML attributes for the header section.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the header section.
      *
@@ -541,6 +545,7 @@ final class Alert extends Widget
         $attributes = $this->attributes;
         $attributes['role'] = self::NAME;
         $toggler = '';
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class'], $attributes['id']);
@@ -573,12 +578,11 @@ final class Alert extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,
@@ -626,6 +630,7 @@ final class Alert extends Widget
         };
 
         $closeButtonAttributes = $this->closeButtonAttributes;
+        /** @var BackedEnum|string|null $classesButton */
         $classesButton = $closeButtonAttributes['class'] ?? null;
 
         unset($closeButtonAttributes['class']);

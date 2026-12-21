@@ -11,8 +11,8 @@ use Yiisoft\Files\PathMatcher\PathMatcher;
 /**
  * Asset bundle for the Bootstrap files.
  *
- * @psalm-import-type CssFile from AssetManager
- * @psalm-import-type JsFile from AssetManager
+ * @phpstan-import-type CssFile from AssetManager
+ * @phpstan-import-type JsFile from AssetManager
  */
 final class BootstrapAsset extends AssetBundle
 {
@@ -23,14 +23,14 @@ final class BootstrapAsset extends AssetBundle
     public ?string $sourcePath = '@npm/bootstrap/dist';
 
     /**
-     * @psalm-var array<array-key, string|CssFile>
+     * @var (string|CssFile)[]
      */
     public array $css = [
         'css/bootstrap.css',
     ];
 
     /**
-     * @psalm-var array<array-key, string|JsFile>
+     * @var (string|JsFile)[]
      */
     public array $js = [
         'js/bootstrap.bundle.js',

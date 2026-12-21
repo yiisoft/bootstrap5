@@ -7,7 +7,7 @@ namespace Yiisoft\Bootstrap5\Tests\Support;
 use function str_replace;
 
 /**
- * @psalm-suppress PropertyNotSetInConstructor
+ * Assertion helpers.
  */
 final class Assert
 {

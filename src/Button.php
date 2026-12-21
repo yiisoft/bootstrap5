@@ -36,10 +36,12 @@ final class Button extends Widget
 {
     private const NAME = 'btn';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private ?ButtonVariant $buttonVariant = ButtonVariant::SECONDARY;
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private bool $disabled = false;
@@ -55,8 +57,8 @@ final class Button extends Widget
      *
      * @param string|Stringable $label The content.
      * @param string|null $url The URL of the link.
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration.
+     * @param mixed[] $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration.
      * @param string|null $theme The theme.
      *
      * @throws CircularReferenceException
@@ -85,8 +87,8 @@ final class Button extends Widget
      * Get an instance of a reset button input.
      *
      * @param string|Stringable $value The content. By default, it's "Reset".
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration.
+     * @param mixed[] $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration.
      * @param string|null $theme The theme.
      *
      * @throws CircularReferenceException
@@ -114,8 +116,8 @@ final class Button extends Widget
      * Get an instance of a "submit" button input.
      *
      * @param string|Stringable $value The content. By default, it's "Submit".
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration.
+     * @param mixed[] $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration.
      * @param string|null $theme The theme.
      *
      * @throws CircularReferenceException
@@ -143,8 +145,8 @@ final class Button extends Widget
      * Whether the button should be a reset button.
      *
      * @param string|Stringable $value The content. For default, it is 'Reset'.
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration.
+     * @param mixed[] $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration.
      * @param string|null $theme The theme.
      *
      * @throws CircularReferenceException
@@ -172,8 +174,8 @@ final class Button extends Widget
      * Whether the button should be a "submit" button.
      *
      * @param string|Stringable $value The content. For default, it is "Submit".
-     * @param array $constructorArguments The constructor arguments.
-     * @param array $config The configuration.
+     * @param mixed[] $constructorArguments The constructor arguments.
+     * @param array<string, mixed> $config The configuration.
      * @param string|null $theme The theme.
      *
      * @throws CircularReferenceException
@@ -220,7 +222,7 @@ final class Button extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -265,7 +267,7 @@ final class Button extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -332,7 +334,7 @@ final class Button extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -583,6 +585,7 @@ final class Button extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
         $tag = $this->tag ?? (new ButtonTag())->button('');
 
@@ -607,12 +610,11 @@ final class Button extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,
@@ -623,9 +625,9 @@ final class Button extends Widget
     /**
      * Sets the attributes for the button.
      *
-     * @param array $attributes The attributes to set.
+     * @param array<string, mixed> $attributes The attributes to set.
      *
-     * @return array The updated attributes.
+     * @return array<string, mixed> The updated attributes.
      */
     private function setAttributes(array $attributes): array
     {

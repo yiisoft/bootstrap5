@@ -38,11 +38,13 @@ final class ButtonGroup extends Widget
 {
     private const NAME = 'btn-group';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
-    /** psalm-var Button[]|Checkbox[]|Radio[] $buttons */
+    /** @var Button[]|Checkbox[]|Radio[] $buttons */
     private array $buttons = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private bool|string $id = true;
@@ -50,7 +52,7 @@ final class ButtonGroup extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -95,7 +97,7 @@ final class ButtonGroup extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -162,7 +164,7 @@ final class ButtonGroup extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -288,6 +290,7 @@ final class ButtonGroup extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class'], $attributes['id']);
@@ -316,12 +319,11 @@ final class ButtonGroup extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,

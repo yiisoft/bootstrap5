@@ -28,6 +28,8 @@ final class BreadcrumbLink
 {
     /**
      * Use {@see BreadcrumbLink::to()} to create an instance.
+     *
+     * @param array<string, mixed> $attributes
      */
     private function __construct(
         private string $label,
@@ -43,7 +45,7 @@ final class BreadcrumbLink
      * @param string $label The label text to display.
      * @param string|null $url The URL for the link.
      * @param bool $active Whether this link represents the current page.
-     * @param array $attributes Additional HTML attributes for the link.
+     * @param array<string, mixed> $attributes Additional HTML attributes for the link.
      * @param bool $encodeLabel Whether to HTML encode the label.
      *
      * @return self A new instance with the specified configuration.
@@ -76,7 +78,7 @@ final class BreadcrumbLink
     /**
      * Sets the HTML attributes for the link.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -136,7 +138,7 @@ final class BreadcrumbLink
     }
 
     /**
-     * @return array The HTML attributes for the link.
+     * @return array<string, mixed> The HTML attributes for the link.
      */
     public function getAttributes(): array
     {

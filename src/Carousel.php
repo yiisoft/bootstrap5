@@ -59,8 +59,10 @@ final class Carousel extends Widget
 
     private const NAME = 'carousel';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private bool $controls = true;
@@ -75,7 +77,7 @@ final class Carousel extends Widget
 
     private bool|string $id = true;
 
-    /** @psalm-var CarouselItem[] */
+    /** @var CarouselItem[] */
     private array $items = [];
 
     private bool $showIndicators = false;
@@ -83,7 +85,7 @@ final class Carousel extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -128,7 +130,7 @@ final class Carousel extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -176,7 +178,7 @@ final class Carousel extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -261,8 +263,6 @@ final class Carousel extends Widget
      *
      * @param string $tag The tag name for the content caption.
      *
-     * @throws InvalidArgumentException if the tag name is an empty string.
-     *
      * @return self A new instance with the specified tag name for the content caption.
      *
      * Example usage:
@@ -282,8 +282,6 @@ final class Carousel extends Widget
      * Sets the tag name for the content caption placeholder.
      *
      * @param string $tag The tag name for the content caption placeholder.
-     *
-     * @throws InvalidArgumentException if the tag name is an empty string.
      *
      * @return self A new instance with the specified tag name for the content caption placeholder.
      *
@@ -381,8 +379,6 @@ final class Carousel extends Widget
      * Sets the ID.
      *
      * @param bool|string $id The ID of the component. If `true`, an ID will be generated automatically.
-     *
-     * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
      * @return self A new instance with the specified ID.
      *
@@ -486,6 +482,7 @@ final class Carousel extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
 
         unset($attributes['class']);
@@ -517,12 +514,11 @@ final class Carousel extends Widget
      *
      * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
-     * @return string The generated ID.
-     *
-     * @psalm-return non-empty-string The generated ID.
+     * @return non-empty-string The generated ID.
      */
     private function getId(): string
     {
+        /** @var non-empty-string */
         return match ($this->id) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => throw new InvalidArgumentException('The "id" must be specified.'),

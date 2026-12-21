@@ -7,6 +7,7 @@ namespace Yiisoft\Bootstrap5;
 use InvalidArgumentException;
 use Stringable;
 use Yiisoft\Html\Html;
+use BackedEnum;
 
 /**
  * Toggler represents a single collapsible item within a Bootstrap Collapse component.
@@ -41,6 +42,8 @@ final class Toggler
 {
     /**
      * Use {@see Toggler::for()} to create an instance.
+     *
+     * @param array<string, mixed> $togglerAttributes
      */
     private function __construct(
         private string $content,
@@ -54,6 +57,9 @@ final class Toggler
         private string $ariaControls,
     ) {}
 
+    /**
+     * @param array<string, mixed> $togglerAttributes
+     */
     public static function for(
         string $content = '',
         string|bool $id = true,
@@ -130,12 +136,11 @@ final class Toggler
      *
      * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
-     * @return string The generated ID.
-     *
-     * @psalm-return non-empty-string The generated ID.
+     * @return non-empty-string The generated ID.
      */
     public function getId(): string
     {
+        /** @var non-empty-string */
         return match ($this->id) {
             true => Html::generateId('collapse-'),
             '', false => throw new InvalidArgumentException('The "id" must be specified.'),
@@ -147,8 +152,6 @@ final class Toggler
      * Sets the ID.
      *
      * @param bool|string $id The ID of the component. If `true`, an ID will be generated automatically.
-     *
-     * @throws InvalidArgumentException if the ID is an empty string or `false`.
      *
      * @return self A new instance with the specified ID.
      */
@@ -189,6 +192,7 @@ final class Toggler
         $tagName = $this->togglerAsLink ? 'a' : $this->togglerTag;
 
         $togglerAttributes = $this->togglerAttributes;
+        /** @var BackedEnum|string|null $togglerClasses */
         $togglerClasses = $this->togglerAttributes['class'] ?? 'btn btn-primary';
 
         unset($togglerAttributes['class']);
@@ -225,7 +229,7 @@ final class Toggler
     /**
      * Sets the HTML attributes for the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the toggler.
      *
@@ -285,8 +289,6 @@ final class Toggler
      * Sets the tag name to be used to render the toggler.
      *
      * @param string $tag The tag name to be used to render the toggler.
-     *
-     * @throws InvalidArgumentException if the tag name is an empty string.
      *
      * @return self A new instance with the specified tag name to be used to render the toggler.
      *

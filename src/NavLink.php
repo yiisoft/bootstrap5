@@ -36,6 +36,10 @@ final class NavLink
 {
     /**
      * Use {@see NavLink::to()} to create an instance.
+     *
+     * @param array<string, mixed> $attributes
+     * @param array<string, mixed> $urlAttributes
+     * @param array<string, mixed> $paneAttributes
      */
     private function __construct(
         private bool $active = false,
@@ -60,8 +64,8 @@ final class NavLink
      * @param bool $active Whether the link is active.
      * @param bool $disabled Whether the link is disabled.
      * @param bool $encodeLabel Whether the label should be encoded.
-     * @param array $attributes The HTML attributes for the nav item.
-     * @param array $urlAttributes The HTML attributes for the nav item link.
+     * @param array<string, mixed> $attributes The HTML attributes for the nav item.
+     * @param array<string, mixed> $urlAttributes The HTML attributes for the nav item link.
      * @param bool $visible Whether the nav item is visible.
      *
      * @throws InvalidArgumentException If the link is both active and disabled.
@@ -102,9 +106,9 @@ final class NavLink
      * @param bool $active Whether the tab is active.
      * @param bool $encodeLabel Whether the label should be encoded.
      * @param bool $encodeContent Whether the content should be encoded.
-     * @param array $attributes The HTML attributes for the nav item.
-     * @param array $urlAttributes The HTML attributes for the nav item link.
-     * @param array $paneAttributes The HTML attributes for the tab pane.
+     * @param array<string, mixed> $attributes The HTML attributes for the nav item.
+     * @param array<string, mixed> $urlAttributes The HTML attributes for the nav item link.
+     * @param array<string, mixed> $paneAttributes The HTML attributes for the tab pane.
      * @param bool $visible Whether the nav item is visible.
      *
      * @throws InvalidArgumentException If the tab is both active and disabled.
@@ -156,7 +160,7 @@ final class NavLink
     /**
      * Sets the HTML attributes for the nav item.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -240,7 +244,7 @@ final class NavLink
 
     public function getId(): string
     {
-        /** @psalm-var non-empty-string|null $id */
+        /** @var string */
         return match ($this->paneId) {
             true => $this->paneAttributes['id'] ?? Html::generateId('pane'),
             '', false => throw new InvalidArgumentException('The tab pane ID must be specified.'),
@@ -257,7 +261,7 @@ final class NavLink
     }
 
     /**
-     * @return array The HTML attributes for the tab pane.
+     * @return array<string, mixed> The HTML attributes for the tab pane.
      */
     public function getPaneAttributes(): array
     {
@@ -273,7 +277,7 @@ final class NavLink
     }
 
     /**
-     * @return array The HTML attributes for the nav item link.
+     * @return array<string, mixed> The HTML attributes for the nav item link.
      */
     public function getUrlAttributes(): array
     {
@@ -321,7 +325,7 @@ final class NavLink
     /**
      * Sets the HTML attributes for the tab pane.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the specified pane attributes.
      *
@@ -353,7 +357,7 @@ final class NavLink
     /**
      * Sets HTML attributes for the nav item link.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self New instance with the specified link attributes.
      *
@@ -383,7 +387,7 @@ final class NavLink
     }
 
     /**
-     * @return array The HTML attributes for the nav item.
+     * @return array<string, mixed> The HTML attributes for the nav item.
      */
     public function getAttributes(): array
     {

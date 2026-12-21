@@ -68,23 +68,29 @@ final class Dropdown extends Widget
 
     private const NAME = 'dropdown';
 
+    /** @var (DropdownAlignment|null)[] */
     private array $alignmentClasses = [];
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private bool $container = true;
 
+    /** @var (BackedEnum|string)[] */
     private array $containerClasses = [self::DROPDOWN_CLASS];
 
-    /** @psalm-var DropdownItem[] */
+    /** @var DropdownItem[] */
     private array $items = [];
 
-    private string|Stringable $toggler = '';
+    private string $toggler = '';
 
+    /** @var array<string, mixed> */
     private array $togglerAttributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $togglerClasses = [];
 
     private string $togglerContent = 'Dropdown button';
@@ -108,7 +114,7 @@ final class Dropdown extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -153,7 +159,7 @@ final class Dropdown extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -229,7 +235,7 @@ final class Dropdown extends Widget
     /**
      * Adds a toggler CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * for example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -298,7 +304,7 @@ final class Dropdown extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -421,7 +427,7 @@ final class Dropdown extends Widget
     /**
      * Returns the CSS classes for the container.
      *
-     * @return array The CSS classes for the container.
+     * @return (BackedEnum|string|null)[] The CSS classes for the container.
      */
     public function getCssClasses(): array
     {
@@ -441,11 +447,9 @@ final class Dropdown extends Widget
     /**
      * List of links. If this property is empty, the widget will not render anything.
      *
-     * @param array $items The links.
+     * @param DropdownItem ...$items The links.
      *
      * @return self A new instance with the specified links.
-     *
-     * @psalm-param DropdownItem[] $items The links to appear in the dropdown.
      *
      * Example usage:
      * ```php
@@ -536,7 +540,7 @@ final class Dropdown extends Widget
     /**
      * Sets the HTML attributes for the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the toggler.
      *
@@ -750,6 +754,7 @@ final class Dropdown extends Widget
     public function render(): string
     {
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
         $containerClasses = $this->containerClasses;
 
@@ -794,12 +799,11 @@ final class Dropdown extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getTogglerId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->togglerId) {
             true => $this->attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,
@@ -957,11 +961,9 @@ final class Dropdown extends Widget
     /**
      * Render the list.
      *
-     * @param string|null $togglerId The ID of the toggler.
+     * @param non-empty-string|null $togglerId The ID of the toggler.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string|null $togglerId
      */
     private function renderItems(?string $togglerId): string
     {
@@ -984,11 +986,9 @@ final class Dropdown extends Widget
     /**
      * Render toggler.
      *
-     * @param string|null $togglerId The ID of the toggler.
+     * @param non-empty-string|null $togglerId The ID of the toggler.
      *
      * @return string The HTML representation of the element.
-     *
-     * @psalm-param non-empty-string|null $togglerId
      */
     private function renderToggler(?string $togglerId): string
     {
@@ -1008,6 +1008,7 @@ final class Dropdown extends Widget
 
         $togglerAttributes = $this->togglerAttributes;
         $togglerClasses = $this->togglerClasses;
+        /** @var BackedEnum|string|null $classes */
         $classes = $togglerAttributes['class'] ?? null;
 
         unset($togglerAttributes['class']);
@@ -1044,7 +1045,7 @@ final class Dropdown extends Widget
     /**
      * Render the toggler link.
      *
-     * @param array $togglerAttributes The HTML attributes for the toggler link.
+     * @param array<string, mixed> $togglerAttributes The HTML attributes for the toggler link.
      * @param string $togglerContent The content of the toggler link.
      *
      * @return string The HTML representation of the element.

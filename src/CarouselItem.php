@@ -41,6 +41,10 @@ final class CarouselItem
 {
     /**
      * Use {@see CarouselItem::to()} to create a new instance.
+     *
+     * @param array<string, mixed> $attributes
+     * @param array<string, mixed> $captionAttributes
+     * @param array<string, mixed> $captionPlaceholderAttributes
      */
     private function __construct(
         private bool $active,
@@ -65,9 +69,9 @@ final class CarouselItem
      * @param bool $active Whether the item is active.
      * @param bool $encodeCaption Whether to encode the caption content.
      * @param bool $encodeCaptionPlaceholder Whether to encode the caption placeholder content.
-     * @param array $attributes The HTML attributes for the carousel item.
-     * @param array $captionAttributes The HTML attributes for the caption.
-     * @param array $captionPlaceholderAttributes The HTML attributes for the caption placeholder.
+     * @param array<string, mixed> $attributes The HTML attributes for the carousel item.
+     * @param array<string, mixed> $captionAttributes The HTML attributes for the caption.
+     * @param array<string, mixed> $captionPlaceholderAttributes The HTML attributes for the caption placeholder.
      *
      * @return self A new instance with the specified configuration.
      */
@@ -115,7 +119,7 @@ final class CarouselItem
     /**
      * Sets the HTML attributes for the link.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -162,7 +166,7 @@ final class CarouselItem
     /**
      * Sets the HTML attributes for the caption.
      *
-     * @param array $captionAttributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $captionAttributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the caption.
      *
@@ -194,7 +198,7 @@ final class CarouselItem
     /**
      * Sets the HTML attributes for the caption placeholder.
      *
-     * @param array $captionPlaceholderAttributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $captionPlaceholderAttributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the caption placeholder.
      *
@@ -254,7 +258,7 @@ final class CarouselItem
     }
 
     /**
-     * @return array Returns the HTML attributes for the carousel item.
+     * @return array<string, mixed> Returns the HTML attributes for the carousel item.
      */
     public function getAttributes(): array
     {
@@ -278,7 +282,7 @@ final class CarouselItem
     }
 
     /**
-     * @return array Returns the HTML attributes for the caption.
+     * @return array<string, mixed> Returns the HTML attributes for the caption.
      */
     public function getCaptionAttributes(): array
     {
@@ -294,7 +298,7 @@ final class CarouselItem
     }
 
     /**
-     * @return array Returns the HTML attributes for the caption placeholder.
+     * @return array<string, mixed> Returns the HTML attributes for the caption placeholder.
      */
     public function getCaptionPlaceholderAttributes(): array
     {
