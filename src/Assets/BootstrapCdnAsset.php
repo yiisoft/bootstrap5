@@ -10,15 +10,15 @@ use Yiisoft\Assets\AssetBundle;
 /**
  * Asset bundle for the Bootstrap files served via CDN.
  *
- * @psalm-import-type CssFile from AssetManager
- * @psalm-import-type JsFile from AssetManager
+ * @phpstan-import-type CssFile from AssetManager
+ * @phpstan-import-type JsFile from AssetManager
  */
 final class BootstrapCdnAsset extends AssetBundle
 {
     public bool $cdn = true;
 
     /**
-     * @psalm-var array<array-key, string|CssFile>
+     * @var (string|CssFile)[]
      */
     public array $css = [
         [
@@ -29,7 +29,7 @@ final class BootstrapCdnAsset extends AssetBundle
     ];
 
     /**
-     * @psalm-var array<array-key, string|JsFile>
+     * @var (string|JsFile)[]
      */
     public array $js = [
         [

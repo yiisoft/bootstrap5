@@ -62,30 +62,36 @@ final class NavBar extends Widget
 
     private const NAV_TOGGLE_ICON = 'navbar-toggler-icon';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
     private string|Stringable $brand = '';
 
+    /** @var array<string, mixed> */
     private array $brandAttributes = [];
 
     private string|Stringable $brandText = '';
 
     private string|Stringable $brandImage = '';
 
+    /** @var array<string, mixed> */
     private array $brandImageAttributes = [];
 
     private string $brandUrl = '';
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClass = [];
 
     private bool $container = false;
 
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
 
     private NavBarExpand $expand = NavBarExpand::LG;
 
     private bool $innerContainer = true;
 
+    /** @var array<string, mixed> */
     private array $innerContainerAttributes = [];
 
     private string $innerContainerTag = 'div';
@@ -98,12 +104,13 @@ final class NavBar extends Widget
 
     private string|Stringable $toggler = '';
 
+    /** @var array<string, mixed> */
     private array $togglerAttributes = [];
 
     /**
      * Adds a set of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -148,7 +155,7 @@ final class NavBar extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -224,7 +231,7 @@ final class NavBar extends Widget
     /**
      * Adds a toggler CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * for example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -272,7 +279,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -314,7 +321,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes for the brand tag of the navbar component.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -359,7 +366,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes for the brand image of the navbar component.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -467,7 +474,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes for the container of the navbar component.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -511,8 +518,6 @@ final class NavBar extends Widget
      *
      * @param bool|string $id The ID of the component. If `true`, an ID will be generated automatically.
      *
-     * @throws InvalidArgumentException if the ID is an empty string or `false`.
-     *
      * @return self A new instance with the specified ID.
      *
      * Example usage:
@@ -551,7 +556,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes for the inner container of the navbar component.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -651,7 +656,7 @@ final class NavBar extends Widget
     /**
      * Sets the HTML attributes for the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the toggler.
      *
@@ -699,11 +704,14 @@ final class NavBar extends Widget
         parent::begin();
 
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
         $htmlBegin = '';
         $innerContainerAttributes = $this->innerContainerAttributes;
+        /** @var BackedEnum|string|null $innerContainerClasses */
         $innerContainerClasses = $innerContainerAttributes['class'] ?? null;
 
+        /** @var string $id */
         $id = match ($this->id) {
             true => $attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => throw new InvalidArgumentException('The "id" property must be specified.'),
@@ -802,6 +810,7 @@ final class NavBar extends Widget
         }
 
         $brandAttributes = $this->brandAttributes;
+        /** @var BackedEnum|string|null $classesBrand */
         $classesBrand = $brandAttributes['class'] ?? null;
 
         unset($brandAttributes['class']);
@@ -832,6 +841,7 @@ final class NavBar extends Widget
         }
 
         $togglerAttributes = $this->togglerAttributes;
+        /** @var BackedEnum|string|null $togglerClasses */
         $togglerClasses = $togglerAttributes['class'] ?? null;
 
         unset($togglerAttributes['class']);

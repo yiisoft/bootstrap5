@@ -41,7 +41,9 @@ final class DropdownItem
      * Use {@see DropdownItem::link()} to create a new link instance.
      * Use {@see DropdownItem::text()} to create a new text instance.
      *
-     * @psalm-param non-empty-string $headerTag
+     * @param array<string, mixed> $attributes
+     * @param array<string, mixed> $itemAttributes
+     * @param non-empty-string $headerTag
      */
     private function __construct(
         private DropdownItemType $type,
@@ -59,8 +61,8 @@ final class DropdownItem
      * Creates a button-type dropdown item.
      *
      * @param string|Stringable $content The button content.
-     * @param array $attributes The HTML attributes for the `<li>` tag.
-     * @param array $itemAttributes The HTML attributes for the `<button>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $itemAttributes The HTML attributes for the `<button>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @throws InvalidArgumentException When item is set as both active and disabled.
@@ -94,8 +96,8 @@ final class DropdownItem
     /**
      * Creates a divider dropdown item.
      *
-     * @param array $attributes The HTML attributes for the `<li>` tag.
-     * @param array $itemAttributes The HTML attributes for the `<hr>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $itemAttributes The HTML attributes for the `<hr>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @return self A new instance with the specified configuration.
@@ -125,8 +127,8 @@ final class DropdownItem
      *
      * @param string|Stringable $content The header text.
      * @param string $headerTag The HTML tag to use (defaults to `h6`).
-     * @param array $attributes The HTML attributes for the `<li>` tag.
-     * @param array $itemAttributes The HTML attributes for the `<h6>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $itemAttributes The HTML attributes for the `<h6>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @throws InvalidArgumentException When header tag is empty.
@@ -169,8 +171,8 @@ final class DropdownItem
      * @param string $url The URL (defaults to '#').
      * @param bool $active Whether the link is active.
      * @param bool $disabled Whether the link is disabled.
-     * @param array $attributes The HTML attributes for the `<li>` tag.
-     * @param array $itemAttributes The HTML attributes for the `<a>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $itemAttributes The HTML attributes for the `<a>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @throws InvalidArgumentException When item is set as both active and disabled.
@@ -212,7 +214,7 @@ final class DropdownItem
      * Creates a list with custom content dropdown item.
      *
      * @param string|Stringable $content The list content.
-     * @param array $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @return self A new instance with the specified configuration.
@@ -241,8 +243,8 @@ final class DropdownItem
      * Creates a text dropdown item.
      *
      * @param string|Stringable $content The text content.
-     * @param array $attributes The HTML attributes for the `<li>` tag.
-     * @param array $itemAttributes The HTML attributes for the `<span>` tag.
+     * @param array<string, mixed> $attributes The HTML attributes for the `<li>` tag.
+     * @param array<string, mixed> $itemAttributes The HTML attributes for the `<span>` tag.
      * @param bool $visible Whether the item is visible.
      *
      * @return self A new instance with the specified configuration.
@@ -293,7 +295,7 @@ final class DropdownItem
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -342,7 +344,7 @@ final class DropdownItem
     }
 
     /**
-     * @return array The HTML attributes for the `<li>` tag.
+     * @return array<string, mixed> The HTML attributes for the `<li>` tag.
      */
     public function getAttributes(): array
     {
@@ -358,9 +360,7 @@ final class DropdownItem
     }
 
     /**
-     * @return string The header tag.
-     *
-     * @psalm-return non-empty-string
+     * @return non-empty-string The header tag.
      */
     public function getHeaderTag(): string
     {
@@ -368,7 +368,7 @@ final class DropdownItem
     }
 
     /**
-     * @return array The HTML attributes for the item.
+     * @return array<string, mixed> The HTML attributes for the item.
      */
     public function getItemAttributes(): array
     {
@@ -429,7 +429,7 @@ final class DropdownItem
     /**
      * Sets the HTML attributes for the item.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the item.
      *

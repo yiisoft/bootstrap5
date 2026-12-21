@@ -56,14 +56,18 @@ final class Collapse extends Widget
 
     private const COLLAPSE_MULTIPLE = 'multi-collapse';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var array<string, mixed> */
     private array $cardBodyAttributes = [];
 
     private bool $container = true;
 
+    /** @var array<string, mixed> */
     private array $containerAttributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     /** @var Toggler[] */
@@ -71,12 +75,13 @@ final class Collapse extends Widget
 
     private string $togglerContainerTag = 'p';
 
+    /** @var array<string, mixed> */
     private array $togglerContainerAttributes = [];
 
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -121,7 +126,7 @@ final class Collapse extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -169,7 +174,7 @@ final class Collapse extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -191,7 +196,7 @@ final class Collapse extends Widget
     /**
      * Sets the HTML attributes for the card body.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the card body.
      *
@@ -256,7 +261,7 @@ final class Collapse extends Widget
     /**
      * Sets the HTML attributes for the container of the collapse items.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the container of the collapse items.
      *
@@ -301,7 +306,7 @@ final class Collapse extends Widget
     /**
      * Sets the HTML attributes for the container of the toggler.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the container of the toggler.
      *
@@ -389,7 +394,7 @@ final class Collapse extends Widget
     /**
      * Renders the collapse.
      *
-     * @param array $collapse The collapse.
+     * @param Div[] $collapse The collapse.
      *
      * @return string The HTML representation of the element.
      */
@@ -409,7 +414,7 @@ final class Collapse extends Widget
     /**
      * Renders the toggler container.
      *
-     * @param array $toggler The toggler.
+     * @param string[] $toggler The toggler.
      *
      * @return string The HTML representation of the element.
      */

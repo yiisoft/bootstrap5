@@ -64,23 +64,28 @@ final class Nav extends Widget
 
     private bool $activateParents = false;
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private string $currentPath = '';
 
+    /** @var (BackedEnum|string|null)[] */
     private array $dropdownCssClasses = [self::NAV_ITEM_DROPDOWN_CLASS];
 
     private bool $fade = true;
 
     private bool|string $id = false;
 
-    /** @var array<int, Dropdown|NavLink> */
+    /** @var (Dropdown|NavLink)[] */
     private array $items = [];
 
+    /** @var array<string, mixed> */
     private array $paneAttributes = [];
 
+    /** @var (NavLayout|NavStyle|null)[] */
     private array $styleClasses = [];
 
     private string $tag = '';
@@ -131,7 +136,7 @@ final class Nav extends Widget
     /**
      * Adds a set of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -176,7 +181,7 @@ final class Nav extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -249,7 +254,7 @@ final class Nav extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -358,11 +363,9 @@ final class Nav extends Widget
     /**
      * List of links to appear in the nav. If this property is empty, the widget will not render anything.
      *
-     * @param array $items The links to appear in the nav.
+     * @param Dropdown|NavLink ...$items The links to appear in the nav.
      *
      * @return self A new instance with the specified links to appear in the nav.
-     *
-     * @psalm-param Dropdown[]|NavLink[] $items The links to appear in the nav.
      *
      * Example usage:
      * ```php
@@ -384,7 +387,7 @@ final class Nav extends Widget
     /**
      * Sets the HTML attributes for the content panes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified pane attributes.
      *
@@ -459,10 +462,11 @@ final class Nav extends Widget
         }
 
         $attributes = $this->attributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $attributes['class'] ?? null;
         $tabContent = '';
 
-        /** @psalm-var non-empty-string|null $id */
+        /** @var non-empty-string|null $id */
         $id = match ($this->id) {
             true => $attributes['id'] ?? Html::generateId(self::NAME . '-'),
             '', false => null,
@@ -541,7 +545,7 @@ final class Nav extends Widget
     /**
      * Create the links for the navigation component.
      *
-     * @return array The links for the navigation component.
+     * @return (A|Button)[] The links for the navigation component.
      */
     private function createLinks(): array
     {
@@ -637,7 +641,7 @@ final class Nav extends Widget
     /**
      * Renders the items for the nav component.
      *
-     * @return array The rendered items.
+     * @return Li[] The rendered items.
      */
     private function renderItems(): array
     {

@@ -40,18 +40,24 @@ final class Breadcrumbs extends Widget
 
     private const ITEM_NAME = 'breadcrumb-item';
 
+    /** @var array<string, mixed> */
     private array $attributes = [];
 
+    /** @var (BackedEnum|string|null)[] */
     private array $cssClasses = [];
 
     private string $itemActiveClass = 'active';
 
+    /** @var array<string, mixed> */
     private array $itemAttributes = [];
 
+    /** @var array<string, mixed> */
     private array $linkAttributes = [];
 
+    /** @var BreadcrumbLink[] */
     private array $links = [];
 
+    /** @var array<string, mixed> */
     private array $listAttributes = [];
 
     private bool|string $listId = true;
@@ -61,7 +67,7 @@ final class Breadcrumbs extends Widget
     /**
      * Adds a sets of attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names. for example, `['id' => 'my-id']`.
      *
      * @return self A new instance with the specified attributes added.
      *
@@ -106,7 +112,7 @@ final class Breadcrumbs extends Widget
     /**
      * Adds a CSS style.
      *
-     * @param array|string $style The CSS style. If the value is an array, a space will separate the values.
+     * @param array<string, string>|string $style The CSS style. If the value is an array, a space will separate the values.
      * For example, `['color' => 'red', 'font-weight' => 'bold']` will be rendered as `color: red; font-weight: bold;`.
      * If it is a string, it will be added as is, for example, `color: red`.
      * @param bool $overwrite Whether to overwrite existing styles with the same name. If `false`, the new value will be
@@ -173,7 +179,7 @@ final class Breadcrumbs extends Widget
     /**
      * Sets the HTML attributes.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes.
      *
@@ -261,7 +267,7 @@ final class Breadcrumbs extends Widget
     /**
      * Sets the HTML attributes for the items.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the items.
      *
@@ -283,7 +289,7 @@ final class Breadcrumbs extends Widget
     /**
      * Sets the HTML attributes for the link of the items.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the link of the items.
      *
@@ -309,8 +315,6 @@ final class Breadcrumbs extends Widget
      *
      * @return self A new instance with the specified links.
      *
-     * @psalm-param BreadcrumbLink[] $links The links.
-     *
      * Example usage:
      * ```php
      * $breadcrumb->links(
@@ -331,7 +335,7 @@ final class Breadcrumbs extends Widget
     /**
      * Sets the HTML attributes for the list of items.
      *
-     * @param array $attributes Attribute values indexed by attribute names.
+     * @param array<string, mixed> $attributes Attribute values indexed by attribute names.
      *
      * @return self A new instance with the specified attributes for the list of items.
      *
@@ -375,8 +379,6 @@ final class Breadcrumbs extends Widget
      *
      * @param string $tag The HTML tag name for the list of items.
      *
-     * @throws InvalidArgumentException If the tag name is empty.
-     *
      * @return self A new instance class with the specified list tag name.
      *
      * Example usage:
@@ -418,12 +420,11 @@ final class Breadcrumbs extends Widget
     /**
      * Generates the ID.
      *
-     * @return string|null The generated ID.
-     *
-     * @psalm-return non-empty-string|null The generated ID.
+     * @return non-empty-string|null The generated ID.
      */
     private function getId(): ?string
     {
+        /** @var non-empty-string|null */
         return match ($this->listId) {
             true => $this->listAttributes['id'] ?? Html::generateId(self::LIST_NAME . '-'),
             '', false => null,
@@ -439,6 +440,7 @@ final class Breadcrumbs extends Widget
     private function renderList(): string
     {
         $listAttributes = $this->listAttributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $listAttributes['class'] ?? null;
 
         unset($listAttributes['class'], $listAttributes['id']);
@@ -483,6 +485,7 @@ final class Breadcrumbs extends Widget
     private function renderItem(BreadcrumbLink $breadcrumbLink): string
     {
         $itemsAttributes = $this->itemAttributes;
+        /** @var BackedEnum|string|null $classes */
         $classes = $itemsAttributes['class'] ?? null;
 
         unset($itemsAttributes['class']);
